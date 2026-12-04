@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사회적고립가구 지원사업 마음연결 팜플렛</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --ink: #1b2420;
+      --muted: #5c6b64;
+      --green: #1e6f5c;
+      --green-soft: #e8f3ef;
+      --amber: #c85a17;
+      --amber-soft: #fdf0e6;
+      --blue: #1d5fa7;
+      --blue-soft: #ebf3fc;
+      --red: #b8292f;
+      --red-soft: #fdecec;
+      --border: #dfe7e3;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 16px;
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #eef2f0;
+      color: var(--ink);
+    }
+
+    .pamphlet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(20, 35, 28, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #175c4c 0%, #27856f 100%);
+      color: #fff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .content {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #fcfdfd;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .tag-self {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .tag-neighbor {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .tag-call {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .tag-local {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .action-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .btn-self {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #c8e4da;
+    }
+
+    .btn-neighbor {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #f6d5bc;
+    }
+
+    .btn-local {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: #cce0f7;
+    }
+
+    .checklist {
+      margin-top: 10px;
+      background: #fff;
+      border: 1px dashed #d3ded9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .checklist strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .checklist ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .checklist li {
+      margin-bottom: 4px;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .hotlines {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .hotline-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .hotline-name {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hotline-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--red);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .footer {
+      background: #f1f5f3;
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5d0;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+      .hotlines {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .pamphlet {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>미리보기 모드</strong> · 기관명/연락처 수정 및 인쇄 테스트 가능</span>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-secondary" onclick="openModal()">✏️ 기관명·연락처 수정</button>
+      <button type="button" class="btn-primary" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+
+  <main class="pamphlet">
+    <header class="hero">
+      <div class="badge"><span id="orgBadge">OO구 · OO동</span> 사회적고립가구 지원사업</div>
+      <h1>혼자가 아니에요, 우리가 곁에 있습니다</h1>
+      <p>도움이 필요한 나에게도, 걱정되는 이웃에게도 바로 연결되는 마음연결 안내</p>
+    </header>
+
+    <div class="content">
+      <!-- 1. 당사자용 -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag tag-self">당사자 안내</span>
+          <h2>도움이 필요한가요?</h2>
+        </div>
+        <p class="section-desc">혼자 고민하지 마세요. 전화가 부담스럽다면 채팅이나 문자로 먼저 말을 걸어주세요.</p>
+        <div class="action-list">
+          <button type="button" class="action-btn btn-self" onclick="demoNotice('카카오톡 1:1 비밀상담 연결')">
+            <span>💬 카카오톡 1:1 비밀상담</span>
+            <span>바로가기 →</span>
+          </button>
+          <button type="button" class="action-btn btn-self" onclick="demoNotice('맞춤형 지원금·서비스 찾기')">
+            <span>🎁 나에게 맞는 지원금·서비스 찾기</span>
+            <span>바로가기 →</span>
+          </button>
+          <button type="button" class="action-btn btn-self" onclick="demoNotice('1분 마음건강·고립도 자가체크')">
+            <span>📝 1분 마음건강·고립도 자가체크</span>
+            <span>바로가기 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 이웃·발굴자용 -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag tag-neighbor">이웃 제보</span>
+          <h2>걱정되는 이웃이 있나요?</h2>
+        </div>
+        <p class="section-desc">작은 관심이 큰 위기를 막습니다. 익명으로도 간편하게 제보하실 수 있습니다.</p>
+        <div class="action-list">
+          <button type="button" class="action-btn btn-neighbor" onclick="demoNotice('30초 위기이웃 제보하기')">
+            <span>🚨 30초 만에 위기이웃 제보하기</span>
+            <span>제보하기 →</span>
+          </button>
+          <button type="button" class="action-btn btn-neighbor" onclick="demoNotice('이웃살피미(명예사회복지공무원) 신청')">
+            <span>🤝 우리 동네 이웃살피미 신청</span>
+            <span>참여하기 →</span>
+          </button>
+        </div>
+        <div class="checklist">
+          <strong>👀 이런 이웃을 발견하면 제보해 주세요</strong>
+          <ul>
+            <li>문 앞 우편물·택배·전단지가 며칠째 쌓여 있는 경우</li>
+            <li>공과금 체납 고지서나 독촉장이 문에 붙어 있는 경우</li>
+            <li>장기간 인기척이 없거나 건강·식사가 염려되는 경우</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. 지역 생활 자원 -->
+      <section class="section full-span">
+        <div class="section-header">
+          <span class="section-tag tag-local">생활 자원</span>
+          <h2>우리 동네 함께하는 공간·프로그램</h2>
+        </div>
+        <p class="section-desc">부담 없이 들를 수 있는 동네 공간과 소규모 모임 정보를 확인해 보세요.</p>
+        <div class="action-list" style="flex-direction: row; flex-wrap: wrap;">
+          <button type="button" class="action-btn btn-local" style="flex: 1 1 260px;" onclick="demoNotice('무료·저가 동네 공간 안내 (공유주방·빨래방 등)')">
+            <span>🏠 우리 동네 무료·저가 공간 보기</span>
+            <span>보기 →</span>
+          </button>
+          <button type="button" class="action-btn btn-local" style="flex: 1 1 260px;" onclick="demoNotice('소규모 모임·원데이 클래스 신청')">
+            <span>🌿 소규모 모임·원데이 클래스 일정</span>
+            <span>보기 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. 24시간 긴급 연락처 -->
+      <section class="section full-span">
+        <div class="section-header">
+          <span class="section-tag tag-call">긴급 연락</span>
+          <h2>24시간 도움 전화</h2>
+        </div>
+        <p class="section-desc">지금 당장 누군가의 도움이 필요하다면 망설이지 말고 연락해 주세요.</p>
+        <div class="hotlines">
+          <div class="hotline-card">
+            <div class="hotline-name">보건복지상담센터</div>
+            <a class="hotline-num" href="tel:129">129</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-name">정신건강위기상담전화</div>
+            <a class="hotline-num" href="tel:1577-0199">1577-0199</a>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-name"><span id="centerLabel">OO동 주민센터 복지팀</span></div>
+            <a class="hotline-num" id="centerPhoneLink" href="tel:02-000-0000">02-000-0000</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span><strong id="footerOrg">OO구 · OO동 복지팀</strong></span>
+      <span>모든 상담과 제보는 철저히 비밀이 보장됩니다.</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3>기관명 및 연락처 수정</h3>
+      <div class="field">
+        <label for="inputOrg">관할 기관명 (예: 종로구 청운효자동)</label>
+        <input type="text" id="inputOrg" value="OO구 · OO동" />
+      </div>
+      <div class="field">
+        <label for="inputPhone">주민센터 복지팀 전화번호</label>
+        <input type="text" id="inputPhone" value="02-000-0000" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal()">취소</button>
+        <button type="button" class="btn-primary" onclick="saveModal()">적용하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function demoNotice(title) {
+      alert("[" + title + "]\n실제 배포 시 이 버튼에 설문폼, 카카오톡 채널, 또는 안내 페이지 URL을 연결하시면 됩니다.");
+    }
+
+    function openModal() {
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function saveModal() {
+      const org = document.getElementById("inputOrg").value.trim() || "OO구 · OO동";
+      const phone = document.getElementById("inputPhone").value.trim() || "02-000-0000";
+
+      document.getElementById("orgBadge").textContent = org;
+      document.getElementById("footerOrg").textContent = org + " 복지팀";
+      document.getElementById("centerLabel").textContent = org + " 주민센터 복지팀";
+
+      const phoneLink = document.getElementById("centerPhoneLink");
+      phoneLink.textContent = phone;
+      phoneLink.href = "tel:" + phone.replace(/[^0-9-]/g, "");
+
+      closeModal();
+    }
+  </script>
+</body>
+</html>
